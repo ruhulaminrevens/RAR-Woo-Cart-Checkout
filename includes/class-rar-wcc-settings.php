@@ -141,7 +141,7 @@ class RAR_WCC_Settings {
 		// ── Advanced ──────────────────────────────────────────────────────
 		$g = __( 'Advanced', 'rar-woo-cart-checkout' );
 		$s['block_notice']     = array( 'advanced', $g, 'toggle', 'yes', __( 'Warn when Cart/Checkout Blocks are used', 'rar-woo-cart-checkout' ), __( 'This plugin works on the Classic cart/checkout. The dashboard offers a one-click, reversible switch.', 'rar-woo-cart-checkout' ) );
-		$s['delete_on_uninstall'] = array( 'advanced', $g, 'toggle', 'no', __( 'Delete all plugin data on uninstall', 'rar-woo-cart-checkout' ), __( 'Removes settings and the incomplete-orders table when the plugin is deleted. Orders are never touched.', 'rar-woo-cart-checkout' ) );
+		$s['delete_on_uninstall'] = array( 'advanced', $g, 'toggle', 'no', __( 'Delete all plugin data on uninstall', 'rar-woo-cart-checkout' ), __( 'Removes settings (payment gateway included) and the incomplete-orders table when the plugin is deleted. Orders are never touched.', 'rar-woo-cart-checkout' ) );
 
 		$out = array();
 		foreach ( $s as $key => $f ) {

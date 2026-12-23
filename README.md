@@ -1,4 +1,4 @@
-# RAR Woo Cart & Checkout
+# RAR Checkout & Payment
 
 **Bangladesh-first WooCommerce cart & checkout suite** — smart address fields, BD mobile validation, Express Buy Now modal, incomplete-order recovery, fraud/duplicate protection, customer success-rate insight, free-delivery progress, checkout quantity editing, a live dashboard and a REST API for staff apps.
 
@@ -6,7 +6,7 @@ Built for [nabiad.com](https://www.nabiad.com/) (Woodmart theme, Cash-on-Deliver
 
 ## Download
 
-⬇️ **[Download installable ZIP v2.0.0](https://raw.githubusercontent.com/ruhulaminrevens/RAR-Woo-Cart-Checkout/main/releases/RAR-Woo-Cart-Checkout-v2.0.0.zip)**
+⬇️ **[Download installable ZIP v3.0.0](https://raw.githubusercontent.com/ruhulaminrevens/RAR-Woo-Cart-Checkout/main/releases/RAR-Woo-Cart-Checkout-v3.0.0.zip)**
 
 `WordPress → Plugins → Add New → Upload Plugin → choose ZIP → Install Now → Activate`
 
@@ -16,7 +16,17 @@ Then open **RAR Checkout** in the admin menu.
 
 ---
 
+### Already using RAR Woo Advance Payment Gateway?
+
+Update this plugin, then use the **Deactivate old plugin** button in the notice and delete the old plugin. Settings and orders stay.
+
+---
+
 ## What's inside
+
+### 💳 Payments (RAR Checkout → Payments)
+- Advance or full payment by Bangla QR, bKash, Nagad, Rocket, Upay, bank transfer or a custom channel, with a verification dashboard and audit trail.
+- Details: [payment/README.md](payment/README.md).
 
 ### 📊 Dashboard (RAR Checkout → Dashboard)
 - Orders today / 30 days, Express Buy Now orders & share, recovered orders, open-cart value, recovery rate, blocked attempts.

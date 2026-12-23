@@ -75,7 +75,8 @@ class RAR_WCC_Admin {
 		array_unshift(
 			$links,
 			'<a href="' . esc_url( admin_url( 'admin.php?page=rar-wcc-dashboard' ) ) . '">' . esc_html__( 'Dashboard', 'rar-woo-cart-checkout' ) . '</a>',
-			'<a href="' . esc_url( admin_url( 'admin.php?page=rar-wcc' ) ) . '">' . esc_html__( 'Settings', 'rar-woo-cart-checkout' ) . '</a>'
+			'<a href="' . esc_url( admin_url( 'admin.php?page=rar-wcc' ) ) . '">' . esc_html__( 'Settings', 'rar-woo-cart-checkout' ) . '</a>',
+			'<a href="' . esc_url( rar_wap_settings_url() ) . '">' . esc_html__( 'Payment gateway', 'rar-woo-cart-checkout' ) . '</a>'
 		);
 		return $links;
 	}
@@ -113,6 +114,7 @@ class RAR_WCC_Admin {
 		$pages = array(
 			'rar-wcc-dashboard'  => array( __( 'Dashboard', 'rar-woo-cart-checkout' ), self::STAFF_CAP ),
 			'rar-wcc-incomplete' => array( __( 'Incomplete Orders', 'rar-woo-cart-checkout' ), self::STAFF_CAP ),
+			'rar-wap-payments'   => array( __( 'Payments', 'rar-woo-cart-checkout' ), 'edit_shop_orders' ),
 			'rar-wcc'            => array( __( 'Settings', 'rar-woo-cart-checkout' ), self::CAP ),
 			'rar-wcc-tools'      => array( __( 'Tools & Status', 'rar-woo-cart-checkout' ), self::CAP ),
 		);
@@ -121,8 +123,8 @@ class RAR_WCC_Admin {
 			<div class="rar-wcc-hero-brand">
 				<span class="rar-wcc-logo dashicons dashicons-cart"></span>
 				<div>
-					<h1><?php esc_html_e( 'RAR Cart & Checkout', 'rar-woo-cart-checkout' ); ?> <span class="rar-wcc-ver">v<?php echo esc_html( RAR_WCC_VERSION ); ?></span></h1>
-					<p><?php esc_html_e( 'Bangladesh-first checkout, Express Buy Now, incomplete-order recovery & order protection.', 'rar-woo-cart-checkout' ); ?></p>
+					<h1><?php esc_html_e( 'RAR Checkout & Payment', 'rar-woo-cart-checkout' ); ?> <span class="rar-wcc-ver">v<?php echo esc_html( RAR_WCC_VERSION ); ?></span></h1>
+					<p><?php esc_html_e( 'Bangladesh-first checkout, Express Buy Now, incomplete-order recovery, order protection & advance payment.', 'rar-woo-cart-checkout' ); ?></p>
 				</div>
 			</div>
 			<nav class="rar-wcc-nav">

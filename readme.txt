@@ -1,12 +1,12 @@
-=== RAR Woo Cart & Checkout ===
+=== RAR Checkout & Payment ===
 Contributors: ruhulaminrevens
 Tags: woocommerce, checkout, bangladesh, buy now, abandoned cart
 Requires at least: 6.5
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 3.0.0
 WC requires at least: 8.5
-WC tested up to: 10.2
+WC tested up to: 11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Bangladesh-first cart & checkout: smart address, BD phone validation, Express Bu
 * Checkout quantity editor, free-delivery progress bar with automatic free-rate selection, custom Place Order text and trust line.
 * Incomplete-order capture and recovery list with Call/WhatsApp, statuses, notes, CSV export and one-click order creation.
 * Customer Insight (success rate, history, block/unblock) on orders, customer score column, blocklist, cooldown, min order, COD limits.
+* Advance / full payment gateway: Bangla QR, bKash, Nagad, Rocket, Upay, bank transfer and a custom channel, with a verification dashboard and audit trail.
 * REST API for staff apps; HPOS compatible; translation-ready.
 
 == Installation ==
@@ -38,6 +39,10 @@ It targets the Classic cart/checkout. The dashboard can switch the pages to Clas
 No, unless "Delete all plugin data on uninstall" is enabled under Advanced. Orders are never touched.
 
 == Changelog ==
+
+= 3.0.0 =
+* RAR Woo Advance Payment Gateway is now built in. Gateway ID, settings and order data are unchanged; deactivate and delete the separate plugin after updating.
+* Payments moved to RAR Checkout → Payments.
 
 = 2.0.0 =
 Major upgrade — see CHANGELOG.md.

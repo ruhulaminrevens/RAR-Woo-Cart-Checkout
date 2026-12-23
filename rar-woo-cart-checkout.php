@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       RAR Woo Cart & Checkout
+ * Plugin Name:       RAR Checkout & Payment
  * Plugin URI:        https://github.com/ruhulaminrevens/RAR-Woo-Cart-Checkout
- * Description:       Bangladesh-first WooCommerce cart & checkout suite: smart address fields, BD phone validation, Express Buy Now modal, incomplete-order recovery, fraud/duplicate order protection, customer order history, free-shipping progress, checkout quantity editing, dashboard and REST API.
- * Version:           2.0.0
+ * Description:       Bangladesh-first WooCommerce cart & checkout suite: smart address fields, BD phone validation, Express Buy Now modal, incomplete-order recovery, fraud/duplicate order protection, customer order history, free-shipping progress, checkout quantity editing, and an advance/full payment gateway (Bangla QR, bKash, Nagad, Rocket, Upay, bank transfer) with a verification dashboard and REST API.
+ * Version:           3.0.0
  * Author:            Ruhul Amin Revens
  * Author URI:        https://www.nabiad.com/
  * Text Domain:       rar-woo-cart-checkout
@@ -13,14 +13,14 @@
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.5
- * WC tested up to:   10.2
+ * WC tested up to:   11.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RAR_WCC_VERSION', '2.0.0' );
+define( 'RAR_WCC_VERSION', '3.0.0' );
 define( 'RAR_WCC_DB_VERSION', '2.0.0' );
 define( 'RAR_WCC_FILE', __FILE__ );
 define( 'RAR_WCC_DIR', plugin_dir_path( __FILE__ ) );
@@ -30,6 +30,7 @@ define( 'RAR_WCC_BASENAME', plugin_basename( __FILE__ ) );
 require_once RAR_WCC_DIR . 'includes/class-rar-wcc-settings.php';
 require_once RAR_WCC_DIR . 'includes/class-rar-wcc-phone.php';
 require_once RAR_WCC_DIR . 'includes/class-rar-wcc-install.php';
+require_once RAR_WCC_DIR . 'includes/class-rar-wcc-legacy.php';
 
 register_activation_hook( __FILE__, array( 'RAR_WCC_Install', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'RAR_WCC_Install', 'deactivate' ) );
@@ -54,7 +55,7 @@ add_action(
 				'admin_notices',
 				static function () {
 					if ( current_user_can( 'activate_plugins' ) ) {
-						echo '<div class="notice notice-error"><p><strong>RAR Woo Cart &amp; Checkout</strong> ' . esc_html__( 'requires WooCommerce to be installed and active.', 'rar-woo-cart-checkout' ) . '</p></div>';
+						echo '<div class="notice notice-error"><p><strong>RAR Checkout &amp; Payment</strong> ' . esc_html__( 'requires WooCommerce to be installed and active.', 'rar-woo-cart-checkout' ) . '</p></div>';
 					}
 				}
 			);
@@ -62,6 +63,12 @@ add_action(
 		}
 
 		RAR_WCC_Install::maybe_upgrade();
+		RAR_WCC_Legacy::init();
+
+		// Payments module (gateway, verification dashboard, REST).
+		if ( ! defined( 'RAR_WAP_VERSION' ) && class_exists( 'WC_Payment_Gateway' ) ) {
+			require_once RAR_WCC_DIR . 'payment/module.php';
+		}
 
 		$modules = array(
 			'class-rar-wcc-locations.php',
