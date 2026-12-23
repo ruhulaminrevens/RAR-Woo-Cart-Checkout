@@ -6,6 +6,7 @@ on:
     paths:
       - "rar-woo-cart-checkout.php"
       - "includes/**"
+      - "payment/**"
       - "assets/**"
       - "readme.txt"
       - "README.md"
@@ -48,7 +49,7 @@ jobs:
       - name: Validate JavaScript
         shell: bash
         run: |
-          for f in assets/js/*.js assets/admin/*.js; do node --check "$f"; done
+          for f in assets/js/*.js assets/admin/*.js payment/assets/js/*.js; do node --check "$f"; done
 
       - name: Validate Bangladesh data
         shell: bash
@@ -67,6 +68,7 @@ jobs:
 
           cp -R assets "build/${PKG}/"
           cp -R includes "build/${PKG}/"
+          cp -R payment "build/${PKG}/"
           cp -R languages "build/${PKG}/"
           cp rar-woo-cart-checkout.php "build/${PKG}/"
           cp readme.txt README.md CHANGELOG.md ATTRIBUTION.md uninstall.php "build/${PKG}/"

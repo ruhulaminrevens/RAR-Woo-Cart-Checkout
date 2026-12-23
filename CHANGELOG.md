@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.0.0 — 2026-12-23
+
+RAR Woo Cart & Checkout and RAR Woo Advance Payment Gateway are now one plugin, **RAR Checkout & Payment**. The plugin folder is still `rar-woo-cart-checkout`, so it updates in place.
+
+- **Added:** the payment gateway as a built-in module (`payment/`), with its full commit history. Gateway ID `rar_advance_payment`, settings, order meta, REST routes, webhooks and the `rar_wap_*` helper functions are unchanged. Older changes: [payment/CHANGELOG.md](payment/CHANGELOG.md).
+- **Changed:** WooCommerce → Advance Payments is now RAR Checkout → Payments. The page address is the same.
+- **Safe hand-over:** while the separate plugin is active, the built-in module stays off and a notice offers to deactivate it. Deleting the separate plugin no longer removes the gateway settings.
+- **Fixed:** the page title in the green header was dark and hard to read when RAR Admin Studio is active.
+- **Uninstall:** gateway settings are removed only with "Delete all plugin data on uninstall". Order payment details and screenshots are always kept.
+- Tested on WordPress 7.2, WooCommerce 11.4.1, PHP 8.5.
+
 ## v2.0.0 — 2026-09-26
 
 Major upgrade: from a checkout UX tweak to a complete Bangladesh cart & checkout suite.

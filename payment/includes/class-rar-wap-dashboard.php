@@ -16,7 +16,8 @@ class RAR_WAP_Dashboard {
 	const PER_PAGE = 20;
 
 	public static function init() {
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 60 );
+		// After RAR Checkout has added its own menu (60): a submenu cannot come before its parent.
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 61 );
 		add_action( 'admin_post_rar_wap_export', array( __CLASS__, 'export_csv' ) );
 		add_action( 'wp_ajax_rar_wap_tool', array( __CLASS__, 'ajax_tool' ) );
 		add_action( 'wp_ajax_rar_wap_poll', array( __CLASS__, 'ajax_poll' ) );
@@ -31,12 +32,13 @@ class RAR_WAP_Dashboard {
 		$badge = $count ? ' <span class="awaiting-mod count-' . absint( $count ) . '"><span class="pending-count">' . absint( $count ) . '</span></span>' : '';
 
 		add_submenu_page(
-			'woocommerce',
-			__( 'Advance Payments', 'rar-woo-advance-payment' ),
-			__( 'Advance Payments', 'rar-woo-advance-payment' ) . $badge,
+			RAR_WAP_MENU_PARENT,
+			__( 'Payments', 'rar-woo-advance-payment' ),
+			__( 'Payments', 'rar-woo-advance-payment' ) . $badge,
 			'edit_shop_orders',
 			self::SLUG,
-			array( __CLASS__, 'render' )
+			array( __CLASS__, 'render' ),
+			2
 		);
 	}
 

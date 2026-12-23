@@ -33,8 +33,6 @@ class RAR_WAP_Plugin {
 		add_action( 'rar_wap_send_submission_emails', array( __CLASS__, 'async_submission_emails' ) );
 		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'flush_settings' ) );
 		add_action( 'add_option_' . self::OPTION, array( __CLASS__, 'flush_settings' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( RAR_WAP_FILE ), array( __CLASS__, 'action_links' ) );
-		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
 	}
 
 	/* ------------------------------------------------------------------ *
@@ -245,22 +243,6 @@ class RAR_WAP_Plugin {
 		}
 	}
 
-	public static function action_links( $links ) {
-		array_unshift(
-			$links,
-			'<a href="' . esc_url( self::settings_url() ) . '">' . esc_html__( 'Settings', 'rar-woo-advance-payment' ) . '</a>',
-			'<a href="' . esc_url( RAR_WAP_Dashboard::url() ) . '">' . esc_html__( 'Dashboard', 'rar-woo-advance-payment' ) . '</a>'
-		);
-		return $links;
-	}
-
-	public static function row_meta( $links, $file ) {
-		if ( plugin_basename( RAR_WAP_FILE ) === $file ) {
-			$links[] = '<a href="https://github.com/ruhulaminrevens/RAR-Woo-Payment-Gateway" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'rar-woo-advance-payment' ) . '</a>';
-		}
-		return $links;
-	}
-
 	/* ------------------------------------------------------------------ *
 	 * Lifecycle
 	 * ------------------------------------------------------------------ */
@@ -277,6 +259,7 @@ class RAR_WAP_Plugin {
 			as_unschedule_all_actions( 'rar_wap_maintenance', array(), 'rar-wap' );
 		}
 		delete_transient( 'rar_wap_pending_count' );
+		delete_transient( 'rar_wap_schedule_checked' );
 	}
 }
 

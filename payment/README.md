@@ -1,26 +1,13 @@
-# RAR Woo Payment Gateway
+# Payments module
 
 Advance / full payment gateway for WooCommerce stores in Bangladesh — **Bangla QR, bKash, Nagad, Rocket, Upay, Bank Transfer (NPSB) and a custom channel** — with a verification dashboard, audit trail, customer self-correction, private payment-screenshot upload, Checkout Blocks support, REST API, signed webhooks and hourly automation.
 
 Collect the **delivery fee, a fixed advance, a percentage, shipping + percentage, or the full order total** before fulfilment, keep a fail-safe COD fallback, and verify every transfer against the official merchant/bank account.
 
-## Download
+> Part of **RAR Checkout & Payment**. There is no separate download; see the [main README](../README.md).
 
-⬇️ **[Download Latest Installable ZIP](https://raw.githubusercontent.com/ruhulaminrevens/RAR-Woo-Payment-Gateway/main/releases/RAR-Woo-Payment-Gateway-v2.1.0.zip)**
-
-Current stable version: **v2.1.0**
-
-### Install / Update
-
-`WordPress → Plugins → Add New → Upload Plugin → choose ZIP → Install Now → Replace current with uploaded`
-
-Updating from v1.x or v2.0 keeps the same plugin folder (`rar-woo-advance-payment`), gateway ID (`rar_advance_payment`), settings and all order metadata. **Take a full backup first** (files + database) and test a low-value order while **Safe Test Mode** is ON.
-
-After activation:
-
-- `WooCommerce → Advance Payments` — verification dashboard and queue
-- `WooCommerce → Settings → Payments → RAR Advance Payment` — gateway settings
-- `Plugins → RAR Woo Advance Payment Gateway → Settings / Dashboard`
+- `RAR Checkout → Payments`: verification dashboard and queue
+- `WooCommerce → Settings → Payments → RAR Advance Payment`: gateway settings
 
 ## What's new in v2.1.0 — complete UI redesign
 
@@ -36,7 +23,7 @@ After activation:
 - Rejected payments show the reason and a simple correction form; optional screenshot upload.
 - Guest customers can open the correction link from e-mail without re-typing their e-mail (signed, expiring link).
 
-### Admin dashboard (WooCommerce → Advance Payments)
+### Admin dashboard (RAR Checkout → Payments)
 - Live header, KPI cards (awaiting ৳, overdue, verified ৳, typical check time, verification rate).
 - Queue with status tabs + counts, search, channel and period presets; rows show customer, **call / WhatsApp** shortcuts, one-tap copy of TrxID and payer number, amount, collect-on-delivery and age (overdue highlighted).
 - **Verify / Reject / Reopen in a modal** (bottom sheet on phones) — no page reload; the queue refreshes itself.
@@ -67,7 +54,7 @@ After activation:
 - An unverified advance was treated as money received for COD. "Collect on delivery" now counts only the verified amount.
 
 ### Added
-- **Verification dashboard** (WooCommerce → Advance Payments): KPI cards (awaiting, overdue, verified, submitted, rejected, verification rate), pending queue with one-click Verify/Reject, filters (period, status, channel, search by order #, TrxID or phone), channel reconciliation table and **CSV export** (UTF-8 BOM for Excel, formula-injection safe). The menu badge shows the pending count.
+- **Verification dashboard** (RAR Checkout → Payments): KPI cards (awaiting, overdue, verified, submitted, rejected, verification rate), pending queue with one-click Verify/Reject, filters (period, status, channel, search by order #, TrxID or phone), channel reconciliation table and **CSV export** (UTF-8 BOM for Excel, formula-injection safe). The menu badge shows the pending count.
 - **Verify with the actual received amount** — if the customer sent a different amount, record what arrived; the balance to collect updates automatically.
 - **Reject with a reason** (not found, amount mismatch, wrong reference, duplicate, other) plus a message to the customer, and **Undo** for verify and reject.
 - **Audit trail** per order (who, when, what), shown in the order panel and the REST API.

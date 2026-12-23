@@ -4,7 +4,7 @@
 .rar-wcc-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:14px 0 18px;padding:18px 22px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#0b5c4d 0%,#117865 45%,#1b9c7f 100%);box-shadow:0 10px 30px rgba(17,120,101,.22)}
 .rar-wcc-hero-brand{display:flex;align-items:center;gap:14px}
 .rar-wcc-logo{width:46px!important;height:46px!important;font-size:26px!important;line-height:46px!important;text-align:center;border-radius:14px;background:rgba(255,255,255,.16)}
-.rar-wcc-hero h1{color:#fff;margin:0;padding:0;font-size:21px;font-weight:700;line-height:1.2}
+.rar-wcc-hero h1{color:#fff!important;margin:0;padding:0;font-size:21px;font-weight:700;line-height:1.2}
 .rar-wcc-hero p{margin:3px 0 0;color:rgba(255,255,255,.82);font-size:13px}
 .rar-wcc-ver{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.2);vertical-align:middle}
 .rar-wcc-nav{display:flex;gap:6px;flex-wrap:wrap}

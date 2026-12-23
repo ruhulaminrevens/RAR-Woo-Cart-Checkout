@@ -32,6 +32,9 @@ class RAR_WCC_Install {
 
 	public static function deactivate() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
+		if ( class_exists( 'RAR_WAP_Plugin' ) && ! RAR_WCC_Legacy::old_plugin_active() ) {
+			RAR_WAP_Plugin::deactivate();
+		}
 	}
 
 	public static function maybe_upgrade() {
